@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-uber-black: #000000;
+  --color-uber-white: #FFFFFF;
+  --color-uber-blue: #276EF1;
+  --color-uber-green: #05A357;
+  --color-uber-gray: #F6F6F6;
+  --color-uber-dark-gray: #333333;
+  --font-sans: "Inter", "system-ui", "sans-serif";
+}
+
+@layer base {
+  :root {
+    background-color: var(--color-uber-black);
+    color: var(--color-uber-white);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Uber Motion Components */
+.uber-badge-secure {
+  @apply flex items-center gap-1.5 px-3 py-1 bg-uber-blue/10 border border-uber-blue/30 text-uber-blue rounded-full text-[10px] font-bold tracking-widest uppercase;
+}
+
+.uber-step-dot {
+  @apply w-3 h-3 rounded-full border-2 border-[#333333] transition-all duration-500;
+}
+
+.uber-step-dot.active {
+  @apply bg-uber-blue border-uber-blue shadow-[0_0_10px_rgba(39,110,241,0.5)];
+}
+
+.uber-progress-line {
+  @apply h-0.5 bg-[#333333] flex-1 mx-2 transition-all duration-500;
+}
+
+.uber-progress-line.active {
+  @apply bg-uber-blue;
+}
+
+.uber-button-uber {
+  @apply flex items-center justify-center gap-3 w-full bg-uber-blue text-white py-4 px-6 rounded-xl font-bold transition-all hover:bg-[#1a5edb] hover:shadow-[0_10px_30px_rgba(39,110,241,0.2)] active:scale-[0.98];
+}
+
+@keyframes pulse-uber {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+.animate-finding {
+  animation: pulse-uber 2s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  @apply bg-[#1a1a1a] relative overflow-hidden;
+  background: linear-gradient(90deg, #1a1a1a 25%, #222222 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.glass-uber {
+  @apply backdrop-blur-2xl bg-uber-black/80;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
